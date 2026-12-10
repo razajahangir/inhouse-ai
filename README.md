@@ -2,6 +2,13 @@
 
 <h1 align="center">In-House AI</h1>
 
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/razajahangir/inhouse-ai" alt="License: MIT"></a>
+  <a href="https://github.com/razajahangir/inhouse-ai/commits/main"><img src="https://img.shields.io/github/last-commit/razajahangir/inhouse-ai" alt="Last commit"></a>
+  <a href="https://github.com/razajahangir/inhouse-ai/stargazers"><img src="https://img.shields.io/github/stars/razajahangir/inhouse-ai" alt="GitHub stars"></a>
+  <a href="docker-compose.yaml"><img src="https://img.shields.io/badge/Docker%20Compose-v2-2496ED?logo=docker&logoColor=white" alt="Docker Compose v2"></a>
+</p>
+
 <p align="center"><b>Private AI for your documents.</b><br>Runs on your hardware. Nothing leaves it.</p>
 
 <p align="center">
