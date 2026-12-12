@@ -70,17 +70,17 @@ call, so it already records each one: model, tokens, latency, status and errors,
 Postgres you already run. View them in its admin page or through its API. Prompts and
 answers are not stored unless you switch that on.
 
-- **Admin page:** Logs and Usage. Port 4000 is not published by default; to reach it, add a
-  `docker-compose.override.yaml` with `services: { litellm: { ports: ["127.0.0.1:4000:4000"] } }`,
-  then open `http://127.0.0.1:4000/ui` (user `admin`, password is your `LITELLM_MASTER_KEY`).
+- **Admin page:** Logs and Usage. Open `http://127.0.0.1:4000/ui` (user `admin`, password
+  is your `LITELLM_MASTER_KEY`). Port 4000 is bound to localhost and must not be changed
+  to `0.0.0.0`.
 - **API, with no port opened:**
   `docker compose exec litellm python -c "import urllib.request as u; r=u.Request('http://localhost:4000/spend/logs', headers={'Authorization':'Bearer '+__import__('os').environ['LITELLM_MASTER_KEY']}); print(u.urlopen(r).read().decode())"`
 - **Prompts and answers:** to record them for debugging, add
   `store_prompts_in_spend_logs: true` under `general_settings` in `litellm/config.yaml` and
   restart LiteLLM (or use the toggle under Logs → Settings in the admin page). Anyone with
-  database or admin access can then read user conversations, and this stack's pinned
-  LiteLLM (v1.106.6) does not mask secrets in stored prompts, so anything a user pastes is
-  kept as typed. Enable it only if that is acceptable.
+  database or admin access can then read user conversations. LiteLLM v1.111.0 and later
+  redact recognized token-shaped secrets from stored requests and responses by default;
+  other sensitive text may still be stored as typed. Enable it only if that is acceptable.
 
 **When to add a dedicated tracing tool.** Add one when you need to follow one request across
 several calls, read and score real conversations, or compare prompt versions. To see who
