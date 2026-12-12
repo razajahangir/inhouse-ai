@@ -276,6 +276,6 @@ docker compose pull && docker compose up -d    # update images
 | Tunnel URL shows a 502 error | Hostname service URL isn't `http://open-webui:8080`, or Open WebUI is still starting. |
 | `cloudflared` keeps restarting / "token is not valid" | Wrong or empty `CLOUDFLARE_TUNNEL_TOKEN`. Copy only the token (starts with `eyJ`), then `docker compose up -d --force-recreate cloudflared`. |
 | Document upload fails | Embedding model not downloaded. Run `docker compose logs ollama-init`. |
-| "prompt is too long" / context error with RAG | Raise `OLLAMA_CONTEXT_LENGTH` (e.g. 8192), lower Top K to 3, and turn off tools you don't need. |
+| "prompt is too long" / context error with RAG | Raise `OLLAMA_CONTEXT_LENGTH` (e.g. 8192), lower Top K to 3, and turn off tools you don't need. On small GPUs, a larger context can push layers onto the CPU, so check `ollama ps`. |
 | Replies show long "thinking" text | Use an instruct (non-thinking) model such as `qwen3:4b-instruct`. |
 | Replies very slow | Check `ollama ps`: if mostly CPU, use a smaller model (`llama3.2:3b`, `qwen3:1.7b`) in both `.env` and `litellm/config.yaml`. Warm the model up first. |

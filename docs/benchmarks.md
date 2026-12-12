@@ -109,6 +109,35 @@ why bigger GPUs, workstations or unified-memory machines change the experience.
 Ran it on your hardware? Open a pull request adding a row: machine, GPU/VRAM, RAM, model,
 quantization, context length, and the five numbers above.
 
+## Context length vs writing speed (4 GB GPU)
+
+HP Victus, GTX 1650 4 GB, `qwen3:4b-instruct` on Ollama, ~3,590-token prompt, KV cache
+bypassed by changing the first line of the prompt each run, one run per setting.
+
+| Context | Model split (CPU/GPU) | First token | Prompt eval | Writing speed |
+|---|---|---|---|---|
+| 8192 | 22% / 78% | ~30.6 s | ~117 tok/s | ~8.1 tok/s (2,018 tokens written) |
+| 4096 | 14% / 86% | ~29.7 s | ~120 tok/s | ~17.9 tok/s (1,551 tokens written) |
+
+The 11.9 tok/s in the main table above and the 8.1 tok/s here are both at 8192 context but
+come from different runs with different answer lengths. Compare the two rows of this table
+with each other, not with the main table. This is one run per setting on one machine, so treat
+the gap as indicative: writing was roughly twice as fast at 4096.
+
+### What this means
+
+- First token wait is compute: the GPU runs at 98-100% while reading the prompt, and changing
+  context length barely changed it (30.6 s vs 29.7 s).
+- A larger context needs a bigger KV cache, so fewer layers fit in 4 GB of VRAM and more run on
+  the CPU. Layers run one after another, so the GPU waits for the CPU layers while writing.
+  That slows writing, not reading.
+- On a small GPU, lowering `OLLAMA_CONTEXT_LENGTH` can make writing much faster, but the
+  prompt plus the answer must fit inside the context.
+- To check: set `OLLAMA_CONTEXT_LENGTH` in `docker-compose.yaml`, run
+  `docker compose up -d ollama`, send a short prompt, then run
+  `docker compose exec ollama ollama ps` and read the `PROCESSOR` column.
+- For low-VRAM setups, smaller chunks and a lower Top K in Open WebUI keep the prompt short.
+
 ## Example results: ThinkPad T14s (CPU only)
 
 | | |

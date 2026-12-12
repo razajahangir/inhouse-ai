@@ -53,6 +53,7 @@ Prefer to do it by hand? See the [setup guide](docs/setup.md).
 
 Start on a CPU-only laptop. Move to a GPU server by changing one line in the gateway. Nothing
 else changes. [Measure your own hardware](docs/benchmarks.md).
+See [how context length affects writing speed on a 4 GB GPU](docs/benchmarks.md#context-length-vs-writing-speed-4-gb-gpu).
 
 ## Built from
 
